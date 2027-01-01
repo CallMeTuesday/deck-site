@@ -146,6 +146,8 @@ html{scroll-behavior:smooth}
 h2{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.15;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
 .about span{white-space:nowrap}
 .about p{margin-top:.7rem;max-width:34rem;font-size:.9375rem;line-height:1.55;color:var(--soft);text-wrap:pretty}
+.about .credit{margin-top:.35rem;font-size:.8125rem;line-height:44px;color:var(--quiet)}
+.credit a{display:inline-block;color:var(--soft);text-underline-offset:4px}.credit a:hover{color:var(--amber)}
 .specs{margin:0 max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left));border-top:1px solid var(--rule);font-size:.9375rem}
 .specs div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1.5rem;padding:.875rem 0;border-bottom:1px solid var(--rule)}
 .specs dt{color:var(--quiet)}
