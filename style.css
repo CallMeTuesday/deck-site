@@ -83,7 +83,7 @@ main{flex:1}
 .words{padding:1.5rem max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left))}
 h1{font-size:min(clamp(2.5rem,4.6vw,4.25rem),22vw);line-height:1;font-weight:400;letter-spacing:-.045em;margin-left:-.05em}
 .line1{margin-top:.7rem;font-size:1.125rem;line-height:1.4}
-.fact{font-size:.875rem;text-wrap:balance;color:var(--soft)}
+.fact{margin-top:.3rem;font-size:.875rem;text-wrap:balance;color:var(--soft)}
 details{margin-top:1.125rem;max-width:21rem}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 .button{display:block;width:max-content;min-height:44px;padding:.625rem 1.25rem;line-height:1.375rem;border:1px solid var(--amber);color:var(--amber);font-size:.9375rem;font-weight:500;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -132,6 +132,7 @@ html{scroll-behavior:smooth}
 .shot img{display:block;width:100%;height:100%}
 .px{position:absolute;inset:0;background:0 0/100% 100%;image-rendering:pixelated;opacity:0}
 .input .p1{background-image:url(images/input-44.png)}.input .p2{background-image:url(images/input-88.png)}
+.output .p1{background-image:url(images/output-44.png)}.output .p2{background-image:url(images/output-88.png)}
 .pause .p1{background-image:url(images/pause-44.png)}.pause .p2{background-image:url(images/pause-88.png)}
 .film .p1{background-image:url(images/film-44.png)}.film .p2{background-image:url(images/film-88.png)}
 .trim .p1{background-image:url(images/trim-44.png)}.trim .p2{background-image:url(images/trim-88.png)}
@@ -162,10 +163,10 @@ h2{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.15;font-weight:400;lette
   .panel{border-width:1px}
   .shot{width:min(calc(100% - 2.5rem),calc(min(40rem,max(24rem,80vh))*402/var(--h)))}
   @container panel (min-width:38rem){.tag{display:block}}
-  .input .tag{display:none}
+  .input .tag,.output .tag{display:none}
   .about{flex:none;width:calc(21rem + var(--edge));align-self:flex-end}
 }
-@container panel (min-width:55rem){.input .tag{display:block}}
+@container panel (min-width:55rem){.input .tag,.output .tag{display:block}}
 
 /* Large text in a narrow display: the captions name the parts instead. */
 @container (max-width:20rem){.call{display:none}}
