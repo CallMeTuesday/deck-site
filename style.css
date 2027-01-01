@@ -36,12 +36,15 @@ html{background:var(--ground);-webkit-text-size-adjust:100%;text-size-adjust:100
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--amber);
   font:400 1rem/1.5 "Geist Mono",ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--amber);outline-offset:4px}
-main{flex:1;display:flex;flex-direction:column}
+main{flex:1}
+/* The opening screen fills the window. */
+.open{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.first{flex:1;display:flex;flex-direction:column}
 
 .display{flex:1;min-height:max(340px,56vh);display:flex;background:var(--glass);border-bottom:1px solid var(--rule);overflow:hidden}
 .stage{flex:1;position:relative;container-type:size;overflow:hidden}
 .cam{--cap:3rem;--w:92cqw;--h:calc(100cqh - var(--cap) - 2.5rem);--ox0:-13cqw;
-  --s0:calc((100cqh - var(--cap) - 1rem)/852);--s1:min(var(--w)/250,var(--h)/278);--s2:calc(var(--w)/373);--s3:calc(var(--w)/196);--s4:calc(var(--w)/144);--s5:min(var(--w)/7,var(--h)/7);
+  --s0:calc((100cqh - var(--cap) - 1rem)/852);--s1:min(var(--w)/250,var(--h)/278);--s2:calc(var(--w)/212);--s3:calc(var(--w)/373);--s4:calc(var(--w)/144);--s5:min(var(--w)/73,var(--h)/73);
   --r0:calc(tan(atan2(var(--s1),var(--s0))) + .00013);--r1:calc(tan(atan2(var(--s2),var(--s1))) + .00013);--r2:calc(tan(atan2(var(--s3),var(--s2))) + .00013);--r3:calc(tan(atan2(var(--s4),var(--s3))) + .00013);--r4:calc(tan(atan2(var(--s5),var(--s4))) + .00013);--r5:calc(tan(atan2(var(--s0),var(--s5))) + .00013);
   --s:var(--s0);--ox:var(--ox0);
   position:absolute;inset:0}
@@ -54,8 +57,10 @@ main{flex:1;display:flex;flex-direction:column}
 .app.b1{opacity:calc(var(--img)*var(--b1));background-image:url(images/blocks-44.png)}
 .app.b2{opacity:calc(var(--img)*var(--b2));background-image:url(images/blocks-88.png)}
 .app.b3{opacity:calc(var(--img)*var(--b3));background-image:url(images/blocks-176.png)}
-/* The red dot beside "Recording" is the sun. */
-.sun{left:calc(var(--l) + (299.6 - var(--x))*var(--s));top:calc(var(--t) + (569 - var(--y))*var(--s));width:calc(6*var(--s));height:calc(6*var(--s));border-radius:50%;background:linear-gradient(#FFC05C,#FFB146 38%,#F0942F 58%,#CF6A1C 76%,#7A300B)}
+/* The record button is the sun: flat red in the app, lit from above when it fills the view. --d goes from 0 to 1 as the picture goes. */
+.sun{--d:calc(1 - var(--img));left:calc(var(--l) + (165.215 - var(--x))*var(--s));top:calc(var(--t) + (719.52 - var(--y))*var(--s));width:calc(62.57*var(--s));height:calc(62.57*var(--s));border-radius:50%;
+  background:linear-gradient(var(--ground) 0 0) 36.842% 50%/10.938% 34.375% no-repeat,linear-gradient(var(--ground) 0 0) 63.158% 50%/10.938% 34.375% no-repeat,
+  linear-gradient(rgb(255 calc(65 + 50*var(--d)) calc(51 + 29*var(--d))),#FF4133 45%,rgb(calc(255 - 50*var(--d)) calc(65 - 25*var(--d)) calc(51 - 23*var(--d))) 74%,rgb(calc(255 - 145*var(--d)) calc(65 - 51*var(--d)) calc(51 - 39*var(--d))))}
 /* Each size stays under the one above it until that has faded, so the light never dims. */
 .sun{opacity:clamp(0,(1 - var(--b3))*999,1)}
 .sun.b1,.sun.b2,.sun.b3{border-radius:0;background:url(images/sun-10.png) 0 0/100% 100%}
@@ -80,7 +85,7 @@ main{flex:1;display:flex;flex-direction:column}
 .words{padding:1.5rem max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left))}
 h1{font-size:min(clamp(2.5rem,4.6vw,4.25rem),22vw);line-height:1;font-weight:400;letter-spacing:-.045em;margin-left:-.05em}
 .line1{margin-top:.7rem;font-size:1.125rem;line-height:1.4}
-.fact{font-size:.875rem;text-wrap:balance;color:var(--soft)}
+.fact{margin-top:.3rem;font-size:.875rem;text-wrap:balance;color:var(--soft)}
 details{margin-top:1.125rem;max-width:21rem}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
 .button{display:block;width:max-content;min-height:44px;padding:.625rem 1.25rem;line-height:1.375rem;border:1px solid var(--amber);color:var(--amber);font-size:.9375rem;font-weight:500;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -88,7 +93,7 @@ details[open] .button,.button:active{background:var(--amber);color:var(--ground)
 @media (hover:hover) and (pointer:fine){.button:hover{background:var(--amber);color:var(--ground)}}
 details p{margin-top:.75rem;font-size:.875rem;color:var(--soft);text-wrap:balance}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:16px;font-size:.8125rem;color:var(--quiet);
+footer,.below{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:16px;font-size:.8125rem;color:var(--quiet);
   padding:8px max(var(--edge),env(safe-area-inset-right)) max(calc(var(--edge) - 12px),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left))}
 small{font-size:inherit;line-height:44px}
 nav{display:flex;flex-wrap:wrap;margin:0 0 0 auto}.page nav{margin-right:-10px}
@@ -100,31 +105,81 @@ nav a:hover,nav [aria-current]{color:var(--amber);text-decoration:underline;text
 .hold:hover{color:var(--amber)}
 body:has(.hold input:checked) .cam{animation-play-state:paused}
 
-/* Phones: the links get their own row on the main page. */
-@media (max-width:43.99rem) and (min-height:31.01rem){body:not(.page) nav{order:-1;width:100%;margin:0 -10px}}
+.below{min-height:44px}
+@media (max-width:43.99rem) and (min-height:31.01rem){.open{min-height:calc(100vh - 44px);min-height:calc(100svh - 44px)}}
+.below a{line-height:44px;color:var(--soft);text-decoration:none}
+.below a::after{content:"";display:inline-block;width:.5em;height:.5em;margin-left:.8em;border:solid;border-width:0 1px 1px 0;transform:translateY(-.2em) rotate(45deg)}
+.below a:hover{color:var(--amber)}
+body:not(.page) nav{margin-right:-10px}
 
 /* Privacy, Terms, Contact */
 .page header{padding:max(calc(var(--edge) - 12px),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left))}
 .page header a{display:inline-block;line-height:44px;font-size:1.125rem;letter-spacing:-.03em;color:inherit;text-decoration:none}
 .page main{width:100%;max-width:calc(40rem + 2*var(--edge));margin:0 auto;padding:3rem var(--edge) 4rem;display:block}
 .page h1{font-size:clamp(2.25rem,4vw,3.25rem)}
-.page h2{margin:2rem 0 .375rem;font-size:1rem;font-weight:500;line-height:1.5}
+.page h2{margin:2rem 0 .375rem;font-size:1rem;font-weight:500;line-height:1.5;letter-spacing:0;text-wrap:wrap}
 .page main p{font-size:.9375rem;line-height:1.65;color:var(--soft)}
 .page main p + p{margin-top:.75rem}
 .page h1 + p{margin-top:1.25rem}
 .page main .date{margin-top:.75rem;font-size:.8125rem;color:var(--quiet)}
 .page main a{color:var(--amber);text-underline-offset:4px}
 
+/* The features. A picture is 402 app points wide and --h high; --f* is the framed part. */
+html{scroll-behavior:smooth}
+#features{padding-top:clamp(2.5rem,6vw,5rem)}
+.feature{display:flex;flex-direction:column;margin-bottom:clamp(4.5rem,9vw,8rem)}
+.feature .about{order:1}.last .about{order:0;padding:0 var(--edge) 1.5rem}
+.panel{display:flex;justify-content:center;background:var(--glass);border:solid var(--rule);border-width:1px 0;view-timeline:--panel;container:panel/inline-size;overflow:clip}
+.shot{--p:calc(100cqw/402);container-type:inline-size;position:relative;width:min(calc(100% - 2*var(--edge)),30rem);aspect-ratio:402/var(--h);box-shadow:-1px 0 var(--rule),1px 0 var(--rule)}
+.shot img{display:block;width:100%;height:100%}
+.px{position:absolute;inset:0;background:0 0/100% 100%;image-rendering:pixelated;opacity:0}
+.input .p1{background-image:url(images/input-44.png)}.input .p2{background-image:url(images/input-88.png)}
+.output .p1{background-image:url(images/output-44.png)}.output .p2{background-image:url(images/output-88.png)}
+.pause .p1{background-image:url(images/pause-44.png)}.pause .p2{background-image:url(images/pause-88.png)}
+.film .p1{background-image:url(images/film-44.png)}.film .p2{background-image:url(images/film-88.png)}
+.trim .p1{background-image:url(images/trim-44.png)}.trim .p2{background-image:url(images/trim-88.png)}
+.mark{--k:linear-gradient(var(--amber) 0 0);position:absolute;left:calc(var(--fx)*var(--p));top:calc(var(--fy)*var(--p));width:calc(var(--fw)*var(--p));height:calc(var(--fh)*var(--p));
+  background:var(--k) 0 0/14px 1px,var(--k) 0 0/1px 14px,var(--k) 100% 0/14px 1px,var(--k) 100% 0/1px 14px,var(--k) 0 100%/14px 1px,var(--k) 0 100%/1px 14px,var(--k) 100% 100%/14px 1px,var(--k) 100% 100%/1px 14px;background-repeat:no-repeat}
+.tag{display:none;position:absolute;left:calc(100% + 1.75rem);top:calc(var(--at)*var(--p) - .75rem);font-size:.875rem;line-height:1.5rem;color:var(--soft);white-space:nowrap}
+.tag::before{content:"";position:absolute;right:calc(100% + .5rem);top:50%;width:1.25rem;height:1px;background:var(--soft)}
+.about{padding:1.5rem max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left))}
+h2{font-size:clamp(1.5rem,2.4vw,2.125rem);line-height:1.15;font-weight:400;letter-spacing:-.04em;text-wrap:balance}
+.about span{white-space:nowrap}
+.about p{margin-top:.7rem;max-width:34rem;font-size:.9375rem;line-height:1.55;color:var(--soft);text-wrap:pretty}
+.specs{margin:0 max(var(--edge),env(safe-area-inset-right)) 0 max(var(--edge),env(safe-area-inset-left));border-top:1px solid var(--rule);font-size:.9375rem}
+.specs div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 1.5rem;padding:.875rem 0;border-bottom:1px solid var(--rule)}
+.specs dt{color:var(--quiet)}
+/* A picture arrives in blocks and sharpens as it scrolls in, like the opening screen. */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .px{animation:sharpen linear both;animation-timeline:--panel;animation-range:entry 0% entry 70%}
+  .p2{animation-range:entry 0% entry 95%}
+  body:has(.hold input:checked) .px{animation:none}
+}}
+@keyframes sharpen{0%,88%{opacity:1}100%{opacity:0}}
+@container panel (min-width:44rem){.tag{display:block}}
+@media (min-width:56rem),(min-width:40rem) and (max-height:31rem){
+  .feature{flex-direction:row}
+  .feature .about,.last .about{order:0;padding:0 1.25rem 0 max(var(--edge),env(safe-area-inset-left))}
+  .panel,.specs{flex:1;min-width:0;margin-right:var(--edge)}
+  .specs{margin-left:0}
+  .panel{border-width:1px}
+  .shot{width:min(calc(100% - 2.5rem),calc(min(40rem,max(24rem,80vh))*402/var(--h)))}
+  @container panel (min-width:38rem){.tag{display:block}}
+  .input .tag,.output .tag{display:none}
+  .about{flex:none;width:calc(21rem + var(--edge));align-self:flex-end}
+}
+@container panel (min-width:55rem){.input .tag,.output .tag{display:block}}
+
 /* Large text in a narrow display: the captions name the parts instead. */
 @container (max-width:20rem){.call{display:none}}
 
 /* Wide windows and phones on their side: words lower left, display on the right. */
 @media (min-width:56rem) and (min-aspect-ratio:5/4),(min-width:40rem) and (max-height:31rem){
-  main{flex-direction:row-reverse}
+  .first{flex-direction:row-reverse}
   .display{min-height:0;margin:var(--edge) var(--edge) 0 0;border:1px solid var(--rule)}
   .words{flex:none;width:calc(21rem + var(--edge));align-self:flex-end;padding-right:1.25rem;padding-top:var(--edge)}
 }
 @media (min-width:44rem) and (min-height:44rem){.cam{--ox0:0px}.call{font-size:.875rem}}
 @media (max-height:31rem){.cam{--cap:2.25rem}}
-@media (prefers-reduced-motion:reduce){.cam{animation:none}.hold{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cam{animation:none}.hold{display:none}}
 @media (forced-colors:active){.hold input:checked{background:Highlight}}
