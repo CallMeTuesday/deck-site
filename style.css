@@ -44,7 +44,7 @@ main{flex:1}
 .display{flex:1;min-height:max(340px,56vh);display:flex;background:var(--glass);border-bottom:1px solid var(--rule);overflow:hidden}
 .stage{flex:1;position:relative;container-type:size;overflow:hidden}
 .cam{--cap:3rem;--w:92cqw;--h:calc(100cqh - var(--cap) - 2.5rem);--ox0:-13cqw;
-  --s0:calc((100cqh - var(--cap) - 1rem)/852);--s1:min(var(--w)/250,var(--h)/278);--s2:calc(var(--w)/373);--s3:calc(var(--w)/196);--s4:calc(var(--w)/144);--s5:min(var(--w)/7,var(--h)/7);
+  --s0:calc((100cqh - var(--cap) - 1rem)/852);--s1:min(var(--w)/250,var(--h)/278);--s2:calc(var(--w)/212);--s3:calc(var(--w)/373);--s4:calc(var(--w)/144);--s5:min(var(--w)/73,var(--h)/73);
   --r0:calc(tan(atan2(var(--s1),var(--s0))) + .00013);--r1:calc(tan(atan2(var(--s2),var(--s1))) + .00013);--r2:calc(tan(atan2(var(--s3),var(--s2))) + .00013);--r3:calc(tan(atan2(var(--s4),var(--s3))) + .00013);--r4:calc(tan(atan2(var(--s5),var(--s4))) + .00013);--r5:calc(tan(atan2(var(--s0),var(--s5))) + .00013);
   --s:var(--s0);--ox:var(--ox0);
   position:absolute;inset:0}
@@ -57,8 +57,10 @@ main{flex:1}
 .app.b1{opacity:calc(var(--img)*var(--b1));background-image:url(images/blocks-44.png)}
 .app.b2{opacity:calc(var(--img)*var(--b2));background-image:url(images/blocks-88.png)}
 .app.b3{opacity:calc(var(--img)*var(--b3));background-image:url(images/blocks-176.png)}
-/* The red dot beside "Recording" is the sun. */
-.sun{left:calc(var(--l) + (299.6 - var(--x))*var(--s));top:calc(var(--t) + (569 - var(--y))*var(--s));width:calc(6*var(--s));height:calc(6*var(--s));border-radius:50%;background:linear-gradient(#FFC05C,#FFB146 38%,#F0942F 58%,#CF6A1C 76%,#7A300B)}
+/* The record button is the sun: flat red in the app, lit from above when it fills the view. --d goes from 0 to 1 as the picture goes. */
+.sun{--d:calc(1 - var(--img));left:calc(var(--l) + (165.215 - var(--x))*var(--s));top:calc(var(--t) + (719.52 - var(--y))*var(--s));width:calc(62.57*var(--s));height:calc(62.57*var(--s));border-radius:50%;
+  background:linear-gradient(var(--ground) 0 0) 36.842% 50%/10.938% 34.375% no-repeat,linear-gradient(var(--ground) 0 0) 63.158% 50%/10.938% 34.375% no-repeat,
+  linear-gradient(rgb(255 calc(65 + 50*var(--d)) calc(51 + 29*var(--d))),#FF4133 45%,rgb(calc(255 - 50*var(--d)) calc(65 - 25*var(--d)) calc(51 - 23*var(--d))) 74%,rgb(calc(255 - 145*var(--d)) calc(65 - 51*var(--d)) calc(51 - 39*var(--d))))}
 /* Each size stays under the one above it until that has faded, so the light never dims. */
 .sun{opacity:clamp(0,(1 - var(--b3))*999,1)}
 .sun.b1,.sun.b2,.sun.b3{border-radius:0;background:url(images/sun-10.png) 0 0/100% 100%}
